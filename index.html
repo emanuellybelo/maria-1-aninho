@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria - 1 Aninho</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fff9e8, #f8dfdf);
+    color: #70432e;
+    text-align: center;
+}
+
+.convite {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 40px 24px;
+    background: #fffdf5;
+    border: 3px solid #d4af37;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px #00000015;
+    animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coroa {
+    font-size: 55px;
+}
+
+h1 {
+    color: #a21e2d;
+    font-size: 65px;
+    font-style: italic;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #a21e2d;
+}
+
+.subtitulo {
+    color: #b28a35;
+    letter-spacing: 4px;
+}
+
+.historia {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.informacoes {
+    background: #fff3dc;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+button, .botao {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    background: #a21e2d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secundario {
+    background: #b28a35;
+}
+
+.terciario {
+    background: #29486b;
+}
+
+#formulario {
+    margin-top: 25px;
+}
+
+.convidado {
+    background: #fff3dc;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+}
+
+#contador {
+    color: #a21e2d;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+#mensagem {
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.rodape {
+    font-style: italic;
+    margin-top: 30px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .convite {
+        margin: 12px;
+        padding: 30px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="convite">
+
+    <div class="coroa">👑</div>
+
+    <p class="subtitulo">ERA UMA VEZ...</p>
+
+    <h1>Maria</h1>
+
+    <h2>Meu primeiro aninho</h2>
+
+    <p style="font-size:45px">🍎</p>
+
+    <p class="historia">
+        Em um reino cheio de amor e magia,
+        uma pequena princesa chegou para
+        encantar nossas vidas.
+        <br><br>
+        Agora, convidamos você para celebrar
+        o primeiro capítulo da sua linda história!
+    </p>
+
+    <div class="informacoes">
+        <h2>23 de janeiro de 2027</h2>
+
+        <p>Sábado, a partir das 13h</p>
+
+        <p>📍 Av. Interlagos, 6206</p>
+
+        <p>São Paulo - SP</p>
+    </div>
+
+    <p>Faltam apenas...</p>
+
+    <div id="contador"></div>
+
+    <button onclick="abrirFormulario()">
+        ♥ Confirmar presença
+    </button>
+
+    <a class="botao terciario"
+       href="https://www.google.com/maps/search/?api=1&query=Av.+Interlagos+6206+Sao+Paulo"
+       target="_blank"
+       rel="noopener noreferrer">
+        📍 Localização da festa
+    </a>
+
+    <form id="formulario" hidden>
+
+        <h2>Quem vai à festa?</h2>
+
+        <p>
+            Informe o nome e sobrenome de
+            cada pessoa que estará presente.
+        </p>
+
+        <div id="listaConvidados"></div>
+
+        <button type="button"
+                class="secundario"
+                onclick="adicionarConvidado()">
+            + Adicionar acompanhante
+        </button>
+
+        <button type="submit" id="enviar">
+            Enviar confirmação
+        </button>
+
+        <p>
+            <small>
+                Os dados serão utilizados apenas
+                para organizar a festa.
+            </small>
+        </p>
+
+    </form>
+
+    <p id="mensagem" role="status"></p>
+
+    <p class="rodape">
+        Esperamos você para viver
+        esse conto de fadas conosco!
+        <br><br>
+        Com carinho, família da Maria. ❤️
+    </p>
+
+</main>
+
+<script>
+
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwvQXMjmMKXlk3IxKU6K1kohCwGFIH-znx_b0Ek97FoOcyLLgAi62guH_Umnr_8Tjcf/exec";
+
+function abrirFormulario() {
+
+    const formulario =
+        document.getElementById("formulario");
+
+    formulario.hidden = false;
+
+    if (
+        document.querySelectorAll(".convidado")
+        .length === 0
+    ) {
+        adicionarConvidado();
+    }
+
+    formulario.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function adicionarConvidado() {
+
+    if (
+        document.querySelectorAll(".convidado")
+        .length >= 20
+    ) {
+        alert("Limite de 20 convidados por envio.");
+        return;
+    }
+
+    const bloco = document.createElement("div");
+
+    bloco.className = "convidado";
+
+    bloco.innerHTML = `
+        <label>Nome e sobrenome</label>
+
+        <input type="text"
+               class="nome"
+               placeholder="Ex.: Ana Silva"
+               maxlength="150"
+               required>
+
+        <label>Categoria</label>
+
+        <select class="categoria">
+            <option value="Adulto">Adulto</option>
+            <option value="Criança">Criança</option>
+        </select>
+
+        <div class="campoIdade" hidden>
+            <label>Idade da criança</label>
+            <input type="number"
+                   class="idade"
+                   min="0"
+                   max="17"
+                   step="1"
+                   placeholder="Idade em anos">
+        </div>
+
+        <button type="button"
+                class="secundario remover">
+            Remover convidado
+        </button>
+    `;
+
+    const categoria =
+        bloco.querySelector(".categoria");
+
+    categoria.addEventListener("change", () => {
+
+        const crianca =
+            categoria.value === "Criança";
+
+        bloco.querySelector(".campoIdade")
+            .hidden = !crianca;
+
+        bloco.querySelector(".idade")
+            .required = crianca;
+    });
+
+    bloco.querySelector(".remover")
+        .addEventListener("click", () => {
+            bloco.remove();
+        });
+
+    document.getElementById("listaConvidados")
+        .appendChild(bloco);
+}
+
+document.getElementById("formulario")
+    .addEventListener("submit", async function(evento) {
+
+    evento.preventDefault();
+
+    const mensagem =
+        document.getElementById("mensagem");
+
+    const botao =
+        document.getElementById("enviar");
+
+    const convidados = Array.from(
+        document.querySelectorAll(".convidado")
+    ).map(bloco => ({
+        nome: bloco.querySelector(".nome")
+            .value.trim(),
+
+        categoria: bloco.querySelector(".categoria")
+            .value,
+
+        idade: bloco.querySelector(".idade")
+            .value
+    }));
+
+    if (
+        convidados.length === 0 ||
+        convidados.some(p =>
+            p.nome.split(/\s+/).length < 2 ||
+            /^[=+\-@]/.test(p.nome)
+        )
+    ) {
+        mensagem.textContent =
+            "Informe o nome e sobrenome dos convidados.";
+        return;
+    }
+
+    botao.disabled = true;
+    mensagem.textContent = "Enviando confirmação...";
+
+    try {
+
+        const resposta = await fetch(URL_SCRIPT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({ convidados })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error("Falha no registro");
+        }
+
+        mensagem.textContent =
+            "🍎 Presença confirmada! Obrigada pelo carinho. Esperamos vocês!";
+
+        document.getElementById("formulario")
+            .hidden = true;
+
+        document.getElementById("listaConvidados")
+            .innerHTML = "";
+
+    } catch (erro) {
+
+        mensagem.textContent =
+            "Não foi possível verificar o registro. Entre em contato com a família antes de tentar novamente.";
+
+    } finally {
+
+        botao.disabled = false;
+    }
+});
+
+function atualizarContador() {
+
+    const festa = new Date(
+        "2027-01-23T13:00:00-03:00"
+    ).getTime();
+
+    const agora = Date.now();
+
+    const diferenca = festa - agora;
+
+    const contador =
+        document.getElementById("contador");
+
+    if (diferenca <= 0) {
+        contador.textContent = "Chegou o grande dia!";
+        return;
+    }
+
+    const dias = Math.floor(
+        diferenca / 86400000
+    );
+
+    const horas = Math.floor(
+        diferenca / 3600000 % 24
+    );
+
+    const minutos = Math.floor(
+        diferenca / 60000 % 60
+    );
+
+    const segundos = Math.floor(
+        diferenca / 1000 % 60
+    );
+
+    contador.textContent =
+        `${dias} dias · ${horas}h · ${minutos}m · ${segundos}s`;
+}
+
+atualizarContador();
+
+setInterval(atualizarContador, 1000);
+
+</script>
+
+</body>
+</html>
